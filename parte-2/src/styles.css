@@ -1,0 +1,37 @@
+/* =====================================================
+   ESTILOS GLOBALES - Taller 4 (Segunda parte)
+   Paleta NexaCode del taller 3 como variables globales.
+===================================================== */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --primary-light: #eef2ff;
+  --purple: #7c3aed;
+  --navy: #1e1b4b;
+  --muted: #6b7280;
+  --soft: #f8f8fc;
+  --border: #e5e7eb;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #111827;
+  background: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}

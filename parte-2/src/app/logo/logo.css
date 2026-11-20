@@ -1,0 +1,15 @@
+.logo {
+  padding: 10px 18px;
+  background: #ffc000;           /* naranja del logo */
+  border: 1px solid #bf9000;
+}
+
+.logo-nombre {
+  color: var(--navy);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.logo-nombre span {
+  color: var(--primary);
+}

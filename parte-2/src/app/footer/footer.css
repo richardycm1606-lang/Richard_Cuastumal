@@ -1,0 +1,24 @@
+.footer {
+  padding: 16px;
+  background: #ffc000;           /* naranja del footer */
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+}
+
+.copy {
+  margin: 14px 0 0;
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-family: inherit;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

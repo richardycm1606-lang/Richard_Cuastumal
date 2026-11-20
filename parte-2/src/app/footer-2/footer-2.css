@@ -1,0 +1,23 @@
+div {
+  height: 100%;
+  padding: 16px;
+  background: #a5a5a5;           /* gris de footer-2 */
+  border: 1px solid #7f7f7f;
+}
+
+h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+h3 span {
+  color: var(--navy);
+}
+
+p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.6;
+}

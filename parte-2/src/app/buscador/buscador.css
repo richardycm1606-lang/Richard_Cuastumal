@@ -1,0 +1,27 @@
+.buscador {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #ffffff;           /* blanco del buscador */
+  border: 1px solid #d0d0d0;
+}
+
+input {
+  min-width: 160px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}

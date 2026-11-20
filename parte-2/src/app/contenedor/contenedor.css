@@ -1,0 +1,21 @@
+.contenedor {
+  max-width: 1180px;
+  margin: 2rem auto;
+  padding: 8px;
+  background: #4472c4;           /* azul del contenedor */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cuerpo {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 800px) {
+  .cuerpo {
+    grid-template-columns: 1fr;
+  }
+}

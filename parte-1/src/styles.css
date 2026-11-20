@@ -1,0 +1,132 @@
+/* =====================================================
+   BRAND GLOBAL - Taller 4
+   Todas las variables del brand se definen aquí y se
+   reutilizan en las etiquetas y en los componentes.
+===================================================== */
+:root {
+  /* ---------- Primera parte: brand de etiquetas ---------- */
+  --brand-titulo: #ff4900;
+  --brand-titulo-size: 2rem;
+
+  --brand-parrafo-1: #0093ff;
+  --brand-parrafo-1-size: 1rem;
+  --brand-parrafo-1-font: Arial, Helvetica, sans-serif;
+
+  --brand-parrafo-2: #c500ff;
+  --brand-parrafo-2-size: 12px;
+  --brand-parrafo-2-font: "Nerko One", cursive;
+
+  --brand-link: #001bff;
+  --brand-link-visited: #4caf50;
+  --brand-link-hover: #ff6600;
+
+  --brand-tabla-head-bg: #000000;
+  --brand-tabla-head-color: #ffffff;
+  --brand-tabla-head-size: 1.5rem;
+
+  --brand-tabla-impar-bg: #bec1c3;     /* filas 1 y 3 */
+  --brand-tabla-impar-color: #000000;
+  --brand-tabla-par-bg: #045795;       /* fila central */
+  --brand-tabla-par-color: #ffffff;
+  --brand-tabla-size: 1.5rem;
+
+  --brand-fondo: #ffffff;
+  --brand-texto: #111827;
+
+}
+
+/* =========================
+   html / body
+========================= */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--brand-texto);
+  background: var(--brand-fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   Título <h2>
+========================= */
+h2 {
+  color: var(--brand-titulo);
+  font-size: var(--brand-titulo-size);
+}
+
+/* =========================
+   Párrafo <p>
+========================= */
+p {
+  color: var(--brand-parrafo-1);
+  font-size: var(--brand-parrafo-1-size);
+  font-family: var(--brand-parrafo-1-font);
+}
+
+/* Segundo párrafo (se activa con class="parrafo-nerko") */
+p.parrafo-nerko {
+  color: var(--brand-parrafo-2);
+  font-size: var(--brand-parrafo-2-size);
+  font-family: var(--brand-parrafo-2-font);
+}
+
+/* =========================
+   Vínculos <a href>
+   (orden LVHA: link, visited, hover)
+========================= */
+a {
+  color: var(--brand-link);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--brand-link-visited);
+}
+
+a:hover {
+  color: var(--brand-link-hover);
+  text-decoration: underline;
+}
+
+/* =========================
+   Tabla <table><tr><th>
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--brand-tabla-head-bg);
+  color: var(--brand-tabla-head-color);
+  font-size: var(--brand-tabla-head-size);
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.5rem 1rem;
+  font-size: var(--brand-tabla-size);
+}
+
+/* Filas 1 y 3 del cuerpo */
+tbody tr:nth-child(odd) {
+  background: var(--brand-tabla-impar-bg);
+  color: var(--brand-tabla-impar-color);
+}
+
+/* Fila central */
+tbody tr:nth-child(even) {
+  background: var(--brand-tabla-par-bg);
+  color: var(--brand-tabla-par-color);
+}

@@ -1,0 +1,71 @@
+<main class="content">
+  <!-- INICIO (hero) -->
+  <section class="bloque hero" id="inicio">
+    <span class="eyebrow">TECNOLOGÍA PARA CRECER</span>
+    <h1>Convertimos ideas en <span>soluciones digitales.</span></h1>
+    <p class="descripcion">
+      En NexaCode desarrollamos aplicaciones web y herramientas digitales pensadas
+      para mejorar procesos, conectar personas y ayudar a las empresas a crecer.
+    </p>
+    <a href="#servicios" class="boton">Conocer servicios</a>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="bloque" id="servicios">
+    <span class="etiqueta-seccion">NUESTROS SERVICIOS</span>
+    <h2>Tecnología pensada para cada proyecto.</h2>
+
+    <div class="grid-servicios">
+      @for (s of servicios; track s.numero) {
+        <article class="tarjeta">
+          <div class="numero">{{ s.numero }}</div>
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.texto }}</p>
+          <div class="tags">
+            @for (e of s.etiquetas; track e) {
+              <span>{{ e }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="bloque" id="nosotros">
+    <span class="etiqueta-seccion">SOBRE NEXACODE</span>
+    <h2>Tecnología que conecta ideas con oportunidades.</h2>
+    <p>
+      Somos una empresa enfocada en el desarrollo de soluciones digitales para
+      organizaciones que buscan aprovechar la tecnología de manera práctica.
+    </p>
+    <p>
+      Nuestro trabajo combina diseño, programación y análisis para construir
+      productos digitales que respondan a necesidades reales.
+    </p>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="bloque" id="proceso">
+    <span class="etiqueta-seccion">NUESTRO PROCESO</span>
+    <h2>De la idea al producto digital.</h2>
+
+    <div class="grid-pasos">
+      @for (p of pasos; track p.numero) {
+        <div class="paso">
+          <span class="numero">{{ p.numero }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="bloque contacto" id="contacto">
+    <span class="etiqueta-seccion">HABLEMOS</span>
+    <h2>¿Tienes una idea para convertir en una solución digital?</h2>
+    <p>Cuéntanos sobre tu proyecto y exploremos juntos las posibilidades.</p>
+    <a href="mailto:hola@nexacode.com" class="boton">Contactar</a>
+  </section>
+</main>
