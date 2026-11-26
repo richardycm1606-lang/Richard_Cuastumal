@@ -1,0 +1,446 @@
+<p-toast position="top-right" />
+<p-confirmdialog />
+
+<main class="users-page">
+  <p-toolbar class="users-toolbar">
+    <ng-template #start>
+      <h1>Gestión de usuarios</h1>
+    </ng-template>
+    <ng-template #end>
+      <div class="session-actions">
+        <span class="session-name">
+          {{ usuarioActual?.nombre }} {{ usuarioActual?.apellido }}
+        </span>
+        <p-button
+          label="Cerrar sesión"
+          icon="pi pi-sign-out"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="cerrarSesion()"
+        />
+      </div>
+    </ng-template>
+  </p-toolbar>
+
+  <section class="users-content" aria-labelledby="users-heading">
+    <div class="table-heading">
+      <div>
+        <h2 id="users-heading">Usuarios registrados</h2>
+        <p>Administra las cuentas del personal del hospital</p>
+      </div>
+      <div class="table-controls">
+        <input
+          #globalSearch
+          pInputText
+          type="search"
+          placeholder="Buscar usuarios..."
+          aria-label="Buscar usuarios"
+          (input)="usuariosTable.filterGlobal(globalSearch.value, 'contains')"
+        />
+        <p-button
+          label="Nuevo usuario"
+          icon="pi pi-user-plus"
+          (onClick)="abrirNuevoUsuario()"
+        />
+      </div>
+    </div>
+
+    <p-table
+      #usuariosTable
+      [value]="usuarios"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="filasPorPagina"
+      [loading]="loadingTable"
+      [scrollable]="true"
+      [globalFilterFields]="[
+        'identificacion',
+        'nombre',
+        'apellido',
+        'email',
+        'cargo',
+        'telefono',
+        'nombre_usuario',
+        'estado',
+      ]"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} usuarios"
+      dataKey="id"
+      sortMode="multiple"
+      [tableStyle]="{ 'min-width': '68rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="identificacion">
+            Identificación <p-sort-icon field="identificacion" />
+          </th>
+          <th pSortableColumn="nombre">
+            Nombre completo <p-sort-icon field="nombre" />
+          </th>
+          <th pSortableColumn="email">Email <p-sort-icon field="email" /></th>
+          <th pSortableColumn="cargo">Cargo <p-sort-icon field="cargo" /></th>
+          <th pSortableColumn="telefono">Teléfono <p-sort-icon field="telefono" /></th>
+          <th pSortableColumn="nombre_usuario">
+            Nombre de usuario <p-sort-icon field="nombre_usuario" />
+          </th>
+          <th pSortableColumn="estado">Estado <p-sort-icon field="estado" /></th>
+          <th class="actions-heading">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-usuario>
+        <tr>
+          <td>{{ usuario.identificacion }}</td>
+          <td>{{ usuario.nombre }} {{ usuario.apellido }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.cargo }}</td>
+          <td>{{ usuario.telefono }}</td>
+          <td>{{ usuario.nombre_usuario }}</td>
+          <td>
+            <p-tag
+              [value]="usuario.estado"
+              [severity]="usuario.estado === 'Activado' ? 'success' : 'danger'"
+            />
+          </td>
+          <td>
+            <div class="row-actions">
+              <p-button
+                icon="pi pi-pencil"
+                severity="info"
+                [rounded]="true"
+                [text]="true"
+                pTooltip="Editar"
+                tooltipPosition="top"
+                ariaLabel="Editar usuario"
+                (onClick)="abrirEdicion(usuario)"
+              />
+              <p-button
+                [icon]="usuario.estado === 'Activado' ? 'pi pi-lock' : 'pi pi-lock-open'"
+                [severity]="usuario.estado === 'Activado' ? 'warn' : 'success'"
+                [rounded]="true"
+                [text]="true"
+                [pTooltip]="usuario.estado === 'Activado' ? 'Desactivar' : 'Activar'"
+                tooltipPosition="top"
+                [ariaLabel]="usuario.estado === 'Activado' ? 'Desactivar usuario' : 'Activar usuario'"
+                (onClick)="cambiarEstado(usuario)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [rounded]="true"
+                [text]="true"
+                pTooltip="Eliminar"
+                tooltipPosition="top"
+                ariaLabel="Eliminar usuario"
+                (onClick)="confirmarEliminacion(usuario)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="8" class="empty-message">No hay usuarios registrados</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</main>
+
+<p-dialog
+  [(visible)]="dialogVisible"
+  [header]="isEditing ? 'Editar usuario' : 'Nuevo usuario'"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!saving"
+  [dismissableMask]="!saving"
+  [style]="{ width: 'min(58rem, 96vw)', 'max-height': '90vh' }"
+  [breakpoints]="{ '960px': '92vw', '640px': '96vw' }"
+>
+  <form
+    class="hospital-form user-dialog-form"
+    [formGroup]="usuarioForm"
+    (ngSubmit)="guardarUsuario()"
+    novalidate
+  >
+    <div class="grid form-grid">
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="identificacion">Identificación</label>
+          <input
+            #identificacionInput
+            id="identificacion"
+            pInputText
+            class="w-full"
+            type="text"
+            formControlName="identificacion"
+            inputmode="numeric"
+            maxlength="15"
+            autocomplete="off"
+            aria-describedby="identificacion-error"
+          />
+          @if (isEditing) {
+            <small class="field-hint">La identificación no se puede cambiar.</small>
+          }
+          @if (identificacionControl.touched && identificacionControl.invalid) {
+            <p-message id="identificacion-error" severity="error" size="small" variant="simple">
+              @if (identificacionControl.hasError('required')) {
+                La identificación es obligatoria.
+              } @else {
+                Ingresa entre 5 y 15 dígitos, solo números.
+              }
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="nombre">Nombre</label>
+          <input
+            #nombreInput
+            id="nombre"
+            pInputText
+            class="w-full"
+            type="text"
+            formControlName="nombre"
+            maxlength="80"
+            autocomplete="given-name"
+            aria-describedby="nombre-error"
+          />
+          @if (nombreControl.touched && nombreControl.invalid) {
+            <p-message id="nombre-error" severity="error" size="small" variant="simple">
+              El nombre es obligatorio.
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="apellido">Apellido</label>
+          <input
+            id="apellido"
+            pInputText
+            class="w-full"
+            type="text"
+            formControlName="apellido"
+            maxlength="80"
+            autocomplete="family-name"
+            aria-describedby="apellido-error"
+          />
+          @if (apellidoControl.touched && apellidoControl.invalid) {
+            <p-message id="apellido-error" severity="error" size="small" variant="simple">
+              El apellido es obligatorio.
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            pInputText
+            class="w-full"
+            type="email"
+            formControlName="email"
+            maxlength="120"
+            autocomplete="email"
+            aria-describedby="email-error"
+          />
+          @if (emailControl.touched && emailControl.invalid) {
+            <p-message id="email-error" severity="error" size="small" variant="simple">
+              @if (emailControl.hasError('required')) {
+                El email es obligatorio.
+              } @else {
+                Ingresa un email con formato válido.
+              }
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="cargo">Cargo</label>
+          <p-select
+            inputId="cargo"
+            formControlName="cargo"
+            [options]="cargos"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Selecciona un cargo"
+            [showClear]="true"
+            [fluid]="true"
+            aria-describedby="cargo-error"
+          />
+          @if (cargoControl.touched && cargoControl.invalid) {
+            <p-message id="cargo-error" severity="error" size="small" variant="simple">
+              Selecciona un cargo.
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="telefono">Teléfono</label>
+          <input
+            id="telefono"
+            pInputText
+            class="w-full"
+            type="text"
+            formControlName="telefono"
+            inputmode="numeric"
+            maxlength="15"
+            autocomplete="tel"
+            aria-describedby="telefono-error"
+          />
+          @if (telefonoControl.touched && telefonoControl.invalid) {
+            <p-message id="telefono-error" severity="error" size="small" variant="simple">
+              @if (telefonoControl.hasError('required')) {
+                El teléfono es obligatorio.
+              } @else {
+                Ingresa entre 7 y 15 dígitos, solo números.
+              }
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="nombre_usuario">Nombre de usuario</label>
+          <input
+            id="nombre_usuario"
+            pInputText
+            class="w-full"
+            type="text"
+            formControlName="nombre_usuario"
+            minlength="4"
+            maxlength="50"
+            autocomplete="username"
+            aria-describedby="nombre-usuario-error"
+          />
+          @if (nombreUsuarioControl.touched && nombreUsuarioControl.invalid) {
+            <p-message id="nombre-usuario-error" severity="error" size="small" variant="simple">
+              @if (nombreUsuarioControl.hasError('required')) {
+                El nombre de usuario es obligatorio.
+              } @else {
+                Debe tener al menos 4 caracteres.
+              }
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="contrasena">Contraseña</label>
+          <p-password
+            inputId="contrasena"
+            formControlName="contrasena"
+            [toggleMask]="true"
+            [feedback]="!isEditing"
+            [fluid]="true"
+            autocomplete="new-password"
+            aria-describedby="contrasena-error"
+          />
+          @if (isEditing) {
+            <small class="field-hint">Dejar vacío para no cambiarla.</small>
+          }
+          @if (contrasenaControl.touched && contrasenaControl.invalid) {
+            <p-message id="contrasena-error" severity="error" size="small" variant="simple">
+              @if (contrasenaControl.hasError('required')) {
+                La contraseña es obligatoria.
+              } @else if (contrasenaControl.hasError('minlength')) {
+                Debe tener al menos 8 caracteres.
+              }
+            </p-message>
+          } @else if (
+            isEditing &&
+            contrasenaControl.touched &&
+            usuarioForm.hasError('passwordConfirmationRequired') &&
+            confirmarContrasenaControl.value
+          ) {
+            <p-message id="contrasena-error" severity="error" size="small" variant="simple">
+              Ingresa la nueva contraseña para confirmarla.
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="form-field">
+          <label for="confirmarContrasena">Confirmar contraseña</label>
+          <p-password
+            inputId="confirmarContrasena"
+            formControlName="confirmarContrasena"
+            [toggleMask]="true"
+            [feedback]="false"
+            [fluid]="true"
+            autocomplete="new-password"
+            aria-describedby="confirmar-contrasena-error"
+          />
+          @if (confirmarContrasenaControl.touched && confirmarContrasenaControl.hasError('required')) {
+            <p-message
+              id="confirmar-contrasena-error"
+              severity="error"
+              size="small"
+              variant="simple"
+            >
+              La confirmación de contraseña es obligatoria.
+            </p-message>
+          } @else if (
+            confirmarContrasenaControl.touched &&
+            usuarioForm.hasError('passwordConfirmationRequired')
+          ) {
+            <p-message
+              id="confirmar-contrasena-error"
+              severity="error"
+              size="small"
+              variant="simple"
+            >
+              Confirma la nueva contraseña.
+            </p-message>
+          } @else if (
+            confirmarContrasenaControl.touched &&
+            usuarioForm.hasError('passwordMismatch')
+          ) {
+            <p-message
+              id="confirmar-contrasena-error"
+              severity="error"
+              size="small"
+              variant="simple"
+            >
+              Las contraseñas no coinciden.
+            </p-message>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <p-button
+        type="button"
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="saving"
+        (onClick)="dialogVisible = false"
+      />
+      <p-button
+        type="submit"
+        [label]="isEditing ? 'Guardar cambios' : 'Crear usuario'"
+        icon="pi pi-check"
+        [loading]="saving"
+        [disabled]="usuarioForm.invalid || saving"
+      />
+    </div>
+  </form>
+</p-dialog>

@@ -1,0 +1,268 @@
+<p-toast position="top-right" />
+
+<main class="register-page">
+  <p-card class="hospital-card register-card">
+    <div class="auth-heading">
+      <div class="hospital-icon" aria-hidden="true">
+        <i class="pi pi-heart"></i>
+      </div>
+      <h1>Registro de usuario</h1>
+      <p>Completa tus datos para crear una cuenta</p>
+    </div>
+
+    <form
+      class="hospital-form register-form"
+      [formGroup]="registroForm"
+      (ngSubmit)="onSubmit()"
+      novalidate
+    >
+      <div class="grid">
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="identificacion">Identificación</label>
+            <input
+              #identificacionInput
+              id="identificacion"
+              pInputText
+              class="w-full"
+              type="text"
+              formControlName="identificacion"
+              autofocus
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="15"
+              aria-describedby="identificacion-error"
+            />
+            @if (identificacionControl.touched && identificacionControl.invalid) {
+              <p-message
+                id="identificacion-error"
+                severity="error"
+                size="small"
+                variant="simple"
+              >
+                @if (identificacionControl.hasError('required')) {
+                  La identificación es obligatoria.
+                } @else {
+                  Ingresa entre 5 y 15 dígitos, solo números.
+                }
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="nombre">Nombre</label>
+            <input
+              id="nombre"
+              pInputText
+              class="w-full"
+              type="text"
+              formControlName="nombre"
+              autocomplete="given-name"
+              aria-describedby="nombre-error"
+            />
+            @if (nombreControl.touched && nombreControl.invalid) {
+              <p-message id="nombre-error" severity="error" size="small" variant="simple">
+                El nombre es obligatorio.
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="apellido">Apellido</label>
+            <input
+              id="apellido"
+              pInputText
+              class="w-full"
+              type="text"
+              formControlName="apellido"
+              autocomplete="family-name"
+              aria-describedby="apellido-error"
+            />
+            @if (apellidoControl.touched && apellidoControl.invalid) {
+              <p-message id="apellido-error" severity="error" size="small" variant="simple">
+                El apellido es obligatorio.
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              pInputText
+              class="w-full"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            @if (emailControl.touched && emailControl.invalid) {
+              <p-message id="email-error" severity="error" size="small" variant="simple">
+                @if (emailControl.hasError('required')) {
+                  El email es obligatorio.
+                } @else {
+                  Ingresa un email con formato válido.
+                }
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="cargo">Cargo</label>
+            <p-select
+              inputId="cargo"
+              formControlName="cargo"
+              [options]="cargos"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Selecciona un cargo"
+              [showClear]="true"
+              [fluid]="true"
+              aria-describedby="cargo-error"
+            />
+            @if (cargoControl.touched && cargoControl.invalid) {
+              <p-message id="cargo-error" severity="error" size="small" variant="simple">
+                Selecciona un cargo.
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="telefono">Teléfono</label>
+            <input
+              id="telefono"
+              pInputText
+              class="w-full"
+              type="text"
+              formControlName="telefono"
+              inputmode="numeric"
+              autocomplete="tel"
+              maxlength="15"
+              aria-describedby="telefono-error"
+            />
+            @if (telefonoControl.touched && telefonoControl.invalid) {
+              <p-message id="telefono-error" severity="error" size="small" variant="simple">
+                @if (telefonoControl.hasError('required')) {
+                  El teléfono es obligatorio.
+                } @else {
+                  Ingresa entre 7 y 15 dígitos, solo números.
+                }
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="nombre_usuario">Nombre de usuario</label>
+            <input
+              id="nombre_usuario"
+              pInputText
+              class="w-full"
+              type="text"
+              formControlName="nombre_usuario"
+              autocomplete="username"
+              aria-describedby="nombre-usuario-error"
+            />
+            @if (nombreUsuarioControl.touched && nombreUsuarioControl.invalid) {
+              <p-message id="nombre-usuario-error" severity="error" size="small" variant="simple">
+                @if (nombreUsuarioControl.hasError('required')) {
+                  El nombre de usuario es obligatorio.
+                } @else {
+                  Debe tener al menos 4 caracteres.
+                }
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="contrasena">Contraseña</label>
+            <p-password
+              inputId="contrasena"
+              formControlName="contrasena"
+              [toggleMask]="true"
+              [fluid]="true"
+              autocomplete="new-password"
+              aria-describedby="contrasena-error"
+            />
+            @if (contrasenaControl.touched && contrasenaControl.invalid) {
+              <p-message id="contrasena-error" severity="error" size="small" variant="simple">
+                @if (contrasenaControl.hasError('required')) {
+                  La contraseña es obligatoria.
+                } @else {
+                  Debe tener al menos 8 caracteres.
+                }
+              </p-message>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="form-field">
+            <label for="confirmarContrasena">Confirmar contraseña</label>
+            <p-password
+              inputId="confirmarContrasena"
+              formControlName="confirmarContrasena"
+              [toggleMask]="true"
+              [feedback]="false"
+              [fluid]="true"
+              autocomplete="new-password"
+              aria-describedby="confirmar-contrasena-error"
+            />
+            @if (confirmarContrasenaControl.touched && confirmarContrasenaControl.invalid) {
+              <p-message
+                id="confirmar-contrasena-error"
+                severity="error"
+                size="small"
+                variant="simple"
+              >
+                La confirmación de contraseña es obligatoria.
+              </p-message>
+            } @else if (passwordsDoNotMatch) {
+              <p-message
+                id="confirmar-contrasena-error"
+                severity="error"
+                size="small"
+                variant="simple"
+              >
+                Las contraseñas no coinciden.
+              </p-message>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <p-button
+          type="submit"
+          label="Registrarme"
+          icon="pi pi-user-plus"
+          [loading]="loading"
+          [disabled]="registroForm.invalid || loading"
+          [fluid]="true"
+        />
+        <p-button
+          type="button"
+          label="Volver al login"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          [outlined]="true"
+          [fluid]="true"
+          (onClick)="volverAlLogin()"
+        />
+      </div>
+    </form>
+  </p-card>
+</main>

@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--hospital-gradient);
+}
+
+.login-card {
+  display: block;
+  width: min(100%, 28rem);
+}
+
+.register-link {
+  margin: var(--space-4) 0 0;
+  color: var(--hospital-muted);
+  text-align: center;
+
+  a {
+    color: var(--hospital-teal);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 1rem;
+  }
+}

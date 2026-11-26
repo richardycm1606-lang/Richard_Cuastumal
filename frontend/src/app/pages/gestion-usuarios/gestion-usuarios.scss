@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.users-page {
+  min-height: 100vh;
+  padding: 1.25rem 1.5rem 2rem;
+  background: var(--hospital-background);
+}
+
+:host ::ng-deep .users-toolbar .p-toolbar {
+  border: 0;
+  border-radius: var(--hospital-radius);
+  box-shadow: var(--hospital-shadow);
+}
+
+.users-toolbar h1 {
+  margin: 0;
+  color: var(--hospital-ink);
+  font-size: 1.35rem;
+}
+
+.session-actions,
+.table-controls,
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.session-name {
+  color: var(--hospital-muted);
+  font-weight: 600;
+}
+
+.users-content {
+  margin-top: 1.5rem;
+  padding: var(--space-4);
+  border: 1px solid var(--hospital-border);
+  border-radius: var(--hospital-radius);
+  background: var(--hospital-surface);
+  box-shadow: var(--hospital-shadow);
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0;
+    color: var(--hospital-ink);
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: var(--hospital-muted);
+  }
+}
+
+.table-controls input {
+  width: min(18rem, 40vw);
+}
+
+.actions-heading {
+  min-width: 9rem;
+}
+
+.row-actions {
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.empty-message {
+  padding: var(--space-5);
+  color: var(--hospital-muted);
+  text-align: center;
+}
+
+.form-grid {
+  margin-top: 0.25rem;
+}
+
+.form-field {
+  display: flex;
+  min-height: 6.5rem;
+  margin-bottom: var(--space-1);
+}
+
+.field-hint {
+  color: var(--hospital-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hospital-border);
+}
+
+@media (max-width: 768px) {
+  .users-page {
+    padding: 0.75rem;
+  }
+
+  .users-content {
+    padding: var(--space-3) 0.75rem;
+  }
+
+  .table-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .table-controls {
+    align-items: stretch;
+    flex-direction: column;
+
+    input {
+      width: 100%;
+    }
+  }
+
+  .session-name {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .users-toolbar h1 {
+    font-size: 1.05rem;
+  }
+
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+}

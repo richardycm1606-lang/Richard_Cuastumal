@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.register-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: var(--hospital-gradient);
+}
+
+.register-card {
+  display: block;
+  width: min(100%, 58rem);
+}
+
+.register-form .form-field {
+  min-height: 6.4rem;
+  margin-bottom: var(--space-1);
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 576px) {
+  .register-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .form-actions {
+    grid-template-columns: 1fr;
+  }
+}
